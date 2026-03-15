@@ -7,6 +7,7 @@ let mongoose = require('mongoose')
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
+var rolesRouter = require('./routes/roles');
 
 var app = express();
 
@@ -22,10 +23,13 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
+app.use('/roles', rolesRouter);
 app.use('/api/v1/products', require('./routes/products'));
 app.use('/api/v1/categories', require('./routes/categories'));
+app.use('/api/v1/users', usersRouter);
+app.use('/api/v1/roles', rolesRouter);
 
-mongoose.connect('mongodb+srv://caodangquyenpt12345_db_user:gJzA8ibzHOzjVVq8@cluster0.3ndpc1f.mongodb.net/?appName=Cluster0');
+mongoose.connect('mongodb+srv://caodangquyenpt12345_db_user:gUeNGseiPdorYMC6@cluster0.fzczksr.mongodb.net/?appName=Cluster0');
 mongoose.connection.on('connected',()=>{
   console.log("connected");
 })
